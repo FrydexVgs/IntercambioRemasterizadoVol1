@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FamilyMember } from '../config/familyMembers';
 
 interface ElfAvatarProps {
@@ -330,7 +330,14 @@ export function ElfAvatar({
   showHat = true,
   isLeader = false,
 }: ElfAvatarProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const candidateUrls = [member.avatarUrl, ...(member.fallbackUrls ?? [])].filter(
+    (url) => typeof url === 'string' && url.trim().length > 0
+  );
+  const [urlIndex, setUrlIndex] = useState(0);
+
+  useEffect(() => {
+    setUrlIndex(0);
+  }, [member.id]);
 
   const dims =
     size === 'sm'
@@ -339,7 +346,7 @@ export function ElfAvatar({
         ? 'h-24 w-24'
         : 'h-[76px] w-[76px] sm:h-[84px] sm:w-[84px]';
 
-  const hasValidUrl = Boolean(member.avatarUrl && member.avatarUrl.trim().length > 0 && !imgFailed);
+  const currentUrl = urlIndex < candidateUrls.length ? candidateUrls[urlIndex] : null;
 
   return (
     <div className={`relative inline-flex items-center justify-center select-none ${dims}`}>
@@ -373,15 +380,14 @@ export function ElfAvatar({
 
       {/* Marco circular para foto/retrato */}
       <div className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-[#F4D58D] bg-[#241914] shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
-        {hasValidUrl ? (
+        {currentUrl ? (
           <img
-            src={member.avatarUrl}
+            key={currentUrl}
+            src={currentUrl}
             alt={`Retrato de ${member.name}`}
             referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className={`h-full w-full object-cover ${
-              member.isDefaultMedallion ? 'scale-[1.26]' : 'scale-105'
-            }`}
+            onError={() => setUrlIndex((idx) => idx + 1)}
+            className="h-full w-full object-cover object-center"
           />
         ) : (
           <StorybookPortraitFallback member={member} />

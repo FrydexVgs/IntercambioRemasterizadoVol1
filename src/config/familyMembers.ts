@@ -1,18 +1,13 @@
 import villageBackdropImg from '../assets/images/aldea_navidena_fondo_1797223937041.jpg';
-import retratoFatimaImg from '../assets/images/retrato_fatima_1797223939092.jpg';
-import retratoPapaImg from '../assets/images/retrato_papa_1797223938412.jpg';
-import retratoMamaImg from '../assets/images/retrato_mama_1797223938167.jpg';
-import retratoRicardoImg from '../assets/images/retrato_ricardo_1797223938168.jpg';
 
 /**
  * ============================================================================
  * CONFIGURACIÓN DE LA FAMILIA (LISTO PARA GITHUB PAGES)
  * ============================================================================
- * - Para usar las fotos reales de cada integrante, colócalas dentro de
- *   `public/fotos/` y cambia `avatarUrl` (ej. './fotos/mane.jpg') poniendo
- *   `isDefaultMedallion: false` en los que tenían retrato incluido.
- * - Si una foto todavía no existe o falla al cargar, la app muestra
- *   automáticamente el retrato ilustrado navideño de respaldo.
+ * Las fotos reales deben estar en `public/fotos/` en minúsculas y formato .jpeg
+ * (mane.jpeg, arlen.jpeg, ..., abuelo-pancho.jpeg).
+ * Si alguna foto todavía no existe o falla al cargar, la app muestra
+ * automáticamente el retrato ilustrado navideño de respaldo.
  */
 
 export type ElfPose = 'carryingGift' | 'dancing' | 'waving' | 'candyCane';
@@ -20,10 +15,10 @@ export type ElfPose = 'carryingGift' | 'dancing' | 'waving' | 'candyCane';
 export interface FamilyMember {
   id: string;
   name: string;
-  /** Ruta de la foto real (ej. "./fotos/mane.jpg") o retrato ilustrado por defecto */
+  /** Ruta principal de la foto real dentro de public/fotos/ */
   avatarUrl: string;
-  /** True solo para los retratos circulares incluidos por defecto */
-  isDefaultMedallion?: boolean;
+  /** Rutas alternativas por si el nombre de archivo varía (ej. espacio o sin guion) */
+  fallbackUrls?: string[];
   pose: ElfPose;
   suitColor: string;
   suitDark: string;
@@ -40,8 +35,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'mane',
     name: 'Mane',
-    // Para usar foto real: './fotos/mane.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/mane.jpeg',
     pose: 'carryingGift',
     suitColor: '#C62828',
     suitDark: '#8E1B1B',
@@ -52,8 +46,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'arlen',
     name: 'Arlen',
-    // Para usar foto real: './fotos/arlen.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/arlen.jpeg',
     pose: 'waving',
     suitColor: '#9E2A4B',
     suitDark: '#6F1B33',
@@ -64,9 +57,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'fati',
     name: 'Fati',
-    // Para usar foto real cambia por './fotos/fati.jpg' y quita isDefaultMedallion
-    avatarUrl: retratoFatimaImg,
-    isDefaultMedallion: true,
+    avatarUrl: './fotos/fati.jpeg',
     pose: 'candyCane',
     suitColor: '#B5382A',
     suitDark: '#7F241A',
@@ -77,9 +68,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'paco',
     name: 'Paco',
-    // Para usar foto real cambia por './fotos/paco.jpg' y quita isDefaultMedallion
-    avatarUrl: retratoPapaImg,
-    isDefaultMedallion: true,
+    avatarUrl: './fotos/paco.jpeg',
     pose: 'dancing',
     suitColor: '#1E6B45',
     suitDark: '#13492E',
@@ -90,9 +79,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'susi',
     name: 'Susi',
-    // Para usar foto real cambia por './fotos/susi.jpg' y quita isDefaultMedallion
-    avatarUrl: retratoMamaImg,
-    isDefaultMedallion: true,
+    avatarUrl: './fotos/susi.jpeg',
     pose: 'carryingGift',
     suitColor: '#7D2847',
     suitDark: '#54192F',
@@ -103,8 +90,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'gus',
     name: 'Gus',
-    // Para usar foto real: './fotos/gus.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/gus.jpeg',
     pose: 'waving',
     suitColor: '#1D5B79',
     suitDark: '#133E53',
@@ -115,8 +101,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'itza',
     name: 'Itza',
-    // Para usar foto real: './fotos/itza.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/itza.jpeg',
     pose: 'dancing',
     suitColor: '#2B7A52',
     suitDark: '#1A5236',
@@ -127,9 +112,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'alan',
     name: 'Alan',
-    // Para usar foto real cambia por './fotos/alan.jpg' y quita isDefaultMedallion
-    avatarUrl: retratoRicardoImg,
-    isDefaultMedallion: true,
+    avatarUrl: './fotos/alan.jpeg',
     pose: 'candyCane',
     suitColor: '#255F6E',
     suitDark: '#17414C',
@@ -140,8 +123,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'santi',
     name: 'Santi',
-    // Para usar foto real: './fotos/santi.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/santi.jpeg',
     pose: 'dancing',
     suitColor: '#C62828',
     suitDark: '#8E1B1B',
@@ -152,8 +134,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'esme',
     name: 'Esme',
-    // Para usar foto real: './fotos/esme.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/esme.jpeg',
     pose: 'carryingGift',
     suitColor: '#1E6B45',
     suitDark: '#13492E',
@@ -164,8 +145,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'eber',
     name: 'Eber',
-    // Para usar foto real: './fotos/eber.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/eber.jpeg',
     pose: 'waving',
     suitColor: '#1D5B79',
     suitDark: '#133E53',
@@ -176,8 +156,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'luna',
     name: 'Luna',
-    // Para usar foto real: './fotos/luna.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/luna.jpeg',
     pose: 'candyCane',
     suitColor: '#9E2A4B',
     suitDark: '#6F1B33',
@@ -188,8 +167,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'laus',
     name: 'Laus',
-    // Para usar foto real: './fotos/laus.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/laus.jpeg',
     pose: 'waving',
     suitColor: '#2B7A52',
     suitDark: '#1A5236',
@@ -200,8 +178,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'gil',
     name: 'Gil',
-    // Para usar foto real: './fotos/gil.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/gil.jpeg',
     pose: 'carryingGift',
     suitColor: '#B5382A',
     suitDark: '#7F241A',
@@ -212,8 +189,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'salatiel',
     name: 'Salatiel',
-    // Para usar foto real: './fotos/salatiel.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/salatiel.jpeg',
     pose: 'dancing',
     suitColor: '#255F6E',
     suitDark: '#17414C',
@@ -224,8 +200,12 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     id: 'abuelo-pancho',
     name: 'Abuelo Pancho',
-    // Para usar foto real: './fotos/abuelo-pancho.jpg'
-    avatarUrl: '',
+    avatarUrl: './fotos/abuelo-pancho.jpeg',
+    fallbackUrls: [
+      './fotos/abuelo pancho.jpeg',
+      './fotos/abuelopancho.jpeg',
+      './fotos/pancho.jpeg',
+    ],
     pose: 'candyCane',
     suitColor: '#7D2847',
     suitDark: '#54192F',
