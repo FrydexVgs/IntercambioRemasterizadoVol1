@@ -1,3 +1,9 @@
+import villageBackdropImg from '../assets/images/aldea_navidena_fondo_1797223937041.jpg';
+import retratoFatimaImg from '../assets/images/retrato_fatima_1797223939092.jpg';
+import retratoPapaImg from '../assets/images/retrato_papa_1797223938412.jpg';
+import retratoMamaImg from '../assets/images/retrato_mama_1797223938167.jpg';
+import retratoRicardoImg from '../assets/images/retrato_ricardo_1797223938168.jpg';
+
 /**
  * ============================================================================
  * CONFIGURACIÓN DE LA FAMILIA (LISTO PARA GITHUB PAGES)
@@ -28,8 +34,7 @@ export interface FamilyMember {
 
 export const MAX_BUDGET_MXN = 200;
 
-export const VILLAGE_BACKDROP_URL =
-  '/src/assets/images/aldea_navidena_fondo_1797223937041.jpg';
+export const VILLAGE_BACKDROP_URL = villageBackdropImg;
 
 export const FAMILY_MEMBERS: FamilyMember[] = [
   {
@@ -60,7 +65,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     id: 'fati',
     name: 'Fati',
     // Para usar foto real cambia por './fotos/fati.jpg' y quita isDefaultMedallion
-    avatarUrl: '/src/assets/images/retrato_fatima_1797223939092.jpg',
+    avatarUrl: retratoFatimaImg,
     isDefaultMedallion: true,
     pose: 'candyCane',
     suitColor: '#B5382A',
@@ -73,7 +78,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     id: 'paco',
     name: 'Paco',
     // Para usar foto real cambia por './fotos/paco.jpg' y quita isDefaultMedallion
-    avatarUrl: '/src/assets/images/retrato_papa_1797223938412.jpg',
+    avatarUrl: retratoPapaImg,
     isDefaultMedallion: true,
     pose: 'dancing',
     suitColor: '#1E6B45',
@@ -86,7 +91,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     id: 'susi',
     name: 'Susi',
     // Para usar foto real cambia por './fotos/susi.jpg' y quita isDefaultMedallion
-    avatarUrl: '/src/assets/images/retrato_mama_1797223938167.jpg',
+    avatarUrl: retratoMamaImg,
     isDefaultMedallion: true,
     pose: 'carryingGift',
     suitColor: '#7D2847',
@@ -123,7 +128,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     id: 'alan',
     name: 'Alan',
     // Para usar foto real cambia por './fotos/alan.jpg' y quita isDefaultMedallion
-    avatarUrl: '/src/assets/images/retrato_ricardo_1797223938168.jpg',
+    avatarUrl: retratoRicardoImg,
     isDefaultMedallion: true,
     pose: 'candyCane',
     suitColor: '#255F6E',
