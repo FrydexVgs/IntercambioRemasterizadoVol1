@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Bobblehead animations: head and body sway out of phase for lively charm */
+@keyframes elf-body-sway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(-3px);
+  }
+}
+
+@keyframes elf-head-bobble {
+  0%, 100% {
+    transform: rotate(4.2deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(-1.5deg) translateY(-2.5px);
+  }
+  50% {
+    transform: rotate(-4.5deg) translateY(1px);
+  }
+  75% {
+    transform: rotate(2deg) translateY(-2px);
+  }
+}
+
+@keyframes elf-jump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(4px) scale(1.06, 0.93);
+  }
+  48% {
+    transform: translateY(-22px) scale(0.96, 1.05);
+  }
+  72% {
+    transform: translateY(2px) scale(1.03, 0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes lights-twinkle-a {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    opacity: 0.42;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+}
+
+@keyframes lights-twinkle-b {
+  0%, 100% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px currentColor);
+  }
+}
+
+@keyframes crown-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes speech-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes splat-pop {
+  0% {
+    transform: scale(0.25) rotate(-18deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.18) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.96;
+  }
+}
+
+@keyframes score-float-up {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-36px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-elf-body {
+  transform-origin: bottom center;
+  animation: elf-body-sway 3.2s ease-in-out infinite;
+}
+
+.animate-elf-head {
+  transform-origin: bottom center;
+  animation: elf-head-bobble 2.55s ease-in-out infinite;
+}
+
+.animate-elf-jump {
+  animation: elf-jump 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-twinkle-a {
+  animation: lights-twinkle-a 2.1s ease-in-out infinite;
+}
+
+.animate-twinkle-b {
+  animation: lights-twinkle-b 2.1s ease-in-out infinite;
+}
+
+.animate-crown-float {
+  animation: crown-float 2.6s ease-in-out infinite;
+}
+
+.animate-speech-float {
+  animation: speech-float 3.4s ease-in-out infinite;
+}
+
+.animate-splat {
+  animation: splat-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-score-pop {
+  animation: score-float-up 0.72s ease-out forwards;
+}
+
+/* 3D card flip utilities for Memorama */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-elf-body,
+  .animate-elf-head,
+  .animate-twinkle-a,
+  .animate-twinkle-b,
+  .animate-crown-float,
+  .animate-speech-float {
+    animation: none !important;
+  }
+}

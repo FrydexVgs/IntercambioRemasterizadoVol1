@@ -1,0 +1,6 @@
+{
+  "name": "El Taller de Duendes Navideños",
+  "description": "Aplicación interactiva y festiva para organizar el intercambio navideño familiar con duendes animados, cartas de deseos de máximo $200 MXN y 3 minijuegos arcade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
