@@ -28,12 +28,12 @@ import {
 // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE (opcional para probar localmente)
 // ----------------------------------------------------------------------------
 const firebaseConfig = {
-  apiKey: 'TU_API_KEY',
-  authDomain: 'TU_PROYECTO.firebaseapp.com',
-  projectId: 'TU_PROYECTO',
-  storageBucket: 'TU_PROYECTO.appspot.com',
-  messagingSenderId: 'TU_MESSAGING_SENDER_ID',
-  appId: 'TU_APP_ID',
+  apiKey: 'AIzaSyD_6QUws6QfA-963i2uJaVbq_nWq999JQ0',
+  authDomain: 'intercambiovol1.firebaseapp.com',
+  projectId: 'intercambiovol1',
+  storageBucket: 'intercambiovol1.firebasestorage.app',
+  messagingSenderId: '459546107403',
+  appId: '1:459546107403:web:b6e3c333390fae6c6ab10e',
 };
 
 const COLLECTION_NAME = 'elves';
