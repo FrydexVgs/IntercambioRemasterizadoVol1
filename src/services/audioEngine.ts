@@ -255,6 +255,28 @@ class HolidayAudioEngine {
     pop.stop(now + 0.11);
   }
 
+  /** Golpe sordo cuando la bola de nieve falla en una ventana vacía */
+  public playSnowMiss(): void {
+    if (!this.isEnabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(125, now + 0.11);
+
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  }
+
   /** Sonido alegre al atrapar un regalo */
   public playGiftCatch(): void {
     if (!this.isEnabled) return;

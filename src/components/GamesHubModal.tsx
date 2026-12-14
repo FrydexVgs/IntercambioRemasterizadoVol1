@@ -240,7 +240,7 @@ export function GamesHubModal({
                         Guerra de Bolas de Nieve
                       </h4>
                       <p className="mt-1 text-xs leading-relaxed text-[#C8BBA4]">
-                        Toca rápido a los duendes que se asoman en las ventanas (+10 pts).
+                        Dale a los duendes (+10), pero evita al Grinch (-15) y no dispares a ventanas vacías (-5).
                       </p>
                     </div>
                     <span className="mt-4 inline-block text-xs font-semibold text-[#F4C95D] group-hover:underline">

@@ -167,16 +167,20 @@ export async function saveElfWishlist(elfId, wishes) {
   const cleanWishes = sanitizeWishes(wishes);
 
   if (firestoreDb) {
-    const elfRef = doc(firestoreDb, COLLECTION_NAME, elfId);
-    await setDoc(
-      elfRef,
-      {
-        wishes: cleanWishes,
-        updatedAt: serverTimestamp(),
-      },
-      { merge: true }
-    );
-    return cleanWishes;
+    try {
+      const elfRef = doc(firestoreDb, COLLECTION_NAME, elfId);
+      await setDoc(
+        elfRef,
+        {
+          wishes: cleanWishes,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      return cleanWishes;
+    } catch (error) {
+      console.warn('Error guardando en Firestore, respaldando en localStorage:', error);
+    }
   }
 
   const current = readLocalData();
@@ -201,16 +205,20 @@ export async function addElfScore(elfId, pointsEarned) {
   if (safePoints <= 0) return 0;
 
   if (firestoreDb) {
-    const elfRef = doc(firestoreDb, COLLECTION_NAME, elfId);
-    await setDoc(
-      elfRef,
-      {
-        score: increment(safePoints),
-        updatedAt: serverTimestamp(),
-      },
-      { merge: true }
-    );
-    return safePoints;
+    try {
+      const elfRef = doc(firestoreDb, COLLECTION_NAME, elfId);
+      await setDoc(
+        elfRef,
+        {
+          score: increment(safePoints),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      return safePoints;
+    } catch (error) {
+      console.warn('Error sumando puntaje en Firestore, respaldando en localStorage:', error);
+    }
   }
 
   const current = readLocalData();
